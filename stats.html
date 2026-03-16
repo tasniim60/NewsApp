@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Player Statistics — Top scorers, yellow cards, and red cards for the current season.">
+  <title>News Dashboard — Player Statistics</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            surface: { 900: '#0b1120', 800: '#111827', 700: '#1e293b' },
+            accent: { DEFAULT: '#6366f1', light: '#818cf8', dark: '#4f46e5' },
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="min-h-screen relative">
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVIGATION BAR
+       ═══════════════════════════════════════════════════════ -->
+  <nav class="sticky top-0 z-50 border-b"
+    style="background: rgba(11, 17, 32, 0.85); backdrop-filter: blur(20px); border-color: var(--border-color);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 text-lg font-extrabold" style="text-decoration: none;">
+          <span
+            class="w-8 h-8 rounded-lg flex items-center justify-center text-sm bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+            📰
+          </span>
+          <span class="gradient-text">NewsDash</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="nav-links hidden sm:flex items-center gap-6">
+          <a href="index.html" class="nav-link" id="nav-home">Home</a>
+          <a href="matches.html" class="nav-link" id="nav-matches">Matches</a>
+          <a href="table.html" class="nav-link" id="nav-table">Standings</a>
+          <a href="stats.html" class="nav-link active" id="nav-stats">Statistics</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn sm:hidden" id="mobile-menu-toggle" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Nav Links -->
+      <div class="nav-links sm:hidden" id="mobile-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="matches.html" class="nav-link">Matches</a>
+        <a href="table.html" class="nav-link">Standings</a>
+        <a href="stats.html" class="nav-link active">Statistics</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE CONTENT
+       ═══════════════════════════════════════════════════════ -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold gradient-text mb-2">Player Statistics</h1>
+      <p class="text-sm" style="color: var(--text-secondary);">
+        <span id="league-title" class="font-semibold" style="color: var(--text-primary);">League</span>
+        — Top Players This Season
+      </p>
+    </div>
+
+    <!-- Sort Buttons -->
+    <div class="glass-card p-4 sm:p-5 mb-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+          Sort by:
+        </span>
+        <button class="sort-btn filter-btn active" data-sort="goals">
+          ⚽ Goals
+        </button>
+        <button class="sort-btn filter-btn" data-sort="yellow">
+          🟡 Yellow Cards
+        </button>
+        <button class="sort-btn filter-btn" data-sort="red">
+          🔴 Red Cards
+        </button>
+      </div>
+    </div>
+
+    <!-- Players Grid -->
+    <div id="stats-container" class="flex flex-col gap-3">
+      <!-- Rendered by stats.js -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="border-t mt-12 py-8 text-center text-xs relative z-10"
+    style="border-color: var(--border-color); color: var(--text-muted);">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>&copy; 2026 <span class="gradient-text font-semibold">NewsDash</span>. Built with ❤️ — Powered by
+        AllSportsAPI</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS
+       ═══════════════════════════════════════════════════════ -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/stats.js"></script>
+
+  <!-- Mobile menu toggle -->
+  <script>
+    document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-nav')?.classList.toggle('show');
+    });
+  </script>
+</body>
+
+</html>
